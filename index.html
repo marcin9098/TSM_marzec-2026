@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello World Example</title>
+</head>
+<body>
+    Tu za chwilę będzię coś...
+    <br>
+    <script>
+            // Przykładowe zapytanie GraphQL
+            const query = `
+          {
+            continents {
+              code
+              name
+            }
+          }
+        `;
+
+        // Funkcja do wywołania publicznego API GraphQL
+        async function callGraphQLAPI() {
+          try {
+            const response = await fetch('https://countries.trevorblades.com/graphql', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+              },
+              body: JSON.stringify({ query })
+            });
+
+            if (!response.ok) {
+              throw new Error('Network response was not ok.');
+            }
+dsdfsdf
+
+            const jsonResponse = await response.json();
+            document.write(`Odpowiedź z API: ${JSON.stringify(jsonResponse, null, 2)}`);
+          } catch (error) {
+            document.write('Wystąpił problem z pobraniem danych:', error);
+          }
+        }
+
+        // Wywołanie funkcji
+        callGraphQLAPI();
+        
+  </script>
+
+
+</body>
+</html>
